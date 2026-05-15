@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 最新情報自動取得アプリ</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <section id="login" class="login-shell">
+    <form class="login-card" id="loginForm">
+      <div class="login-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v1H8a3 3 0 0 0-3 3c0 .5.13.97.35 1.38A3.5 3.5 0 0 0 7.5 18H9v.5a3 3 0 0 0 6 0V18h1.5a3.5 3.5 0 0 0 2.15-6.62c.22-.41.35-.88.35-1.38a3 3 0 0 0-3-3h-1V6a3 3 0 0 0-3-3Zm-1 5V6a1 1 0 1 1 2 0v12.5a1 1 0 1 1-2 0V16H7.5a1.5 1.5 0 0 1 0-3H9v-2H8a1 1 0 1 1 0-2h3Zm4 1h1a1 1 0 1 1 0 2h-1v2h1.5a1.5 1.5 0 0 1 0 3H15V9Z"/></svg>
+      </div>
+      <h1>AI Pulse</h1>
+      <p>最新AI情報トラッカー</p>
+      <label for="password">パスワード</label>
+      <input id="password" type="password" autocomplete="current-password" placeholder="パスワードを入力">
+      <button type="submit">ログイン</button>
+      <div id="loginError" class="login-error" role="alert"></div>
+    </form>
+  </section>
+
+  <section id="app" class="app-shell hidden">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v1H8a3 3 0 0 0-3 3c0 .5.13.97.35 1.38A3.5 3.5 0 0 0 7.5 18H9v.5a3 3 0 0 0 6 0V18h1.5a3.5 3.5 0 0 0 2.15-6.62c.22-.41.35-.88.35-1.38a3 3 0 0 0-3-3h-1V6a3 3 0 0 0-3-3Zm-1 5V6a1 1 0 1 1 2 0v12.5a1 1 0 1 1-2 0V16H7.5a1.5 1.5 0 0 1 0-3H9v-2H8a1 1 0 1 1 0-2h3Zm4 1h1a1 1 0 1 1 0 2h-1v2h1.5a1.5 1.5 0 0 1 0 3H15V9Z"/></svg>
+        </div>
+        <div>
+          <h1>AI Pulse</h1>
+          <p>最新AI情報トラッカー</p>
+        </div>
+      </div>
+      <button id="refreshButton" class="icon-button" title="更新" aria-label="更新">
+        <svg viewBox="0 0 24 24"><path d="M17.65 6.35A8 8 0 1 0 20 12h-2a6 6 0 1 1-1.76-4.24L13 11h8V3l-3.35 3.35Z"/></svg>
+      </button>
+    </header>
+
+    <nav class="filters" aria-label="カテゴリ">
+      <button class="filter active" data-filter="all">
+        <svg viewBox="0 0 24 24"><path d="m14 4 1.1 3.35L18.6 8.5l-3.5 1.15L14 13l-1.1-3.35L9.4 8.5l3.5-1.15L14 4ZM6 9l.72 2.18L9 12l-2.28.82L6 15l-.72-2.18L3 12l2.28-.82L6 9Zm10 6 .8 2.4 2.2.6-2.2.6L16 21l-.8-2.4-2.2-.6 2.2-.6.8-2.4Z"/></svg>
+        すべて
+      </button>
+      <button class="filter" data-filter="paper">
+        <svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6V2Zm8 1.5V8h4.5L14 3.5ZM8 12h8v2H8v-2Zm0 4h8v2H8v-2Z"/></svg>
+        論文
+      </button>
+      <button class="filter" data-filter="official">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6 9h-3.1a15.4 15.4 0 0 0-1.05-5A8.02 8.02 0 0 1 18 11Zm-6-6.8c.7 1.02 1.28 3.14 1.45 6.8h-2.9C10.72 7.34 11.3 5.22 12 4.2ZM4 13h3.1c.15 1.88.52 3.6 1.05 5A8.02 8.02 0 0 1 4 13Zm3.1-2H4a8.02 8.02 0 0 1 4.15-5 15.4 15.4 0 0 0-1.05 5ZM12 19.8c-.7-1.02-1.28-3.14-1.45-6.8h2.9c-.17 3.66-.75 5.78-1.45 6.8ZM15.85 18c.53-1.4.9-3.12 1.05-5H20a8.02 8.02 0 0 1-4.15 5Z"/></svg>
+        公式
+      </button>
+      <button class="filter" data-filter="news">
+        <svg viewBox="0 0 24 24"><path d="M4 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2Zm0 2v11a1 1 0 0 0 1 1h13V6H4Zm3 3h8v2H7V9Zm0 4h8v2H7v-2Z"/></svg>
+        ニュース・記事
+      </button>
+    </nav>
+
+    <div id="status" class="status"></div>
+    <main id="cards" class="cards" aria-live="polite"></main>
+  </section>
+
+  <script src="/app.js"></script>
+</body>
+</html>

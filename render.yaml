@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: ai-pulse
+    env: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: APP_PASSWORD
+        value: research0123
